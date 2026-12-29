@@ -1,0 +1,22 @@
+{
+  "name": "n8n-webhook-bench",
+  "version": "1.0.0",
+  "description": "Measurement harness for n8n webhook ingestion latency and concurrency-queue behavior",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "control": "node baseline-server.js",
+    "provision": "node provision.js",
+    "bench": "node bench.js",
+    "deadlock": "node deadlock-test.js"
+  },
+  "keywords": [
+    "n8n",
+    "webhook",
+    "benchmark",
+    "latency",
+    "measurement"
+  ]
+}

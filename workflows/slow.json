@@ -1,0 +1,36 @@
+{
+  "name": "webhook-slow-saturator",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bench-slow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "wh-slow-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:5999/slow",
+        "options": { "timeout": 20000 }
+      },
+      "id": "http-1",
+      "name": "SlowCall",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "SlowCall", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {},
+  "active": false
+}
